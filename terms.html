@@ -66,6 +66,14 @@
             padding-left: 20px;
         }
 
+        .notice-box {
+            background-color: #e8f0fe;
+            border-left: 4px solid var(--primary-color);
+            padding: 12px 16px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
         footer {
             margin-top: 40px;
             padding-top: 20px;
@@ -106,7 +114,18 @@
 
         <section>
             <h2>2. Description of Service & Privacy Model</h2>
-            <p>Expense Tracker Agent provides local financial management tools, including automated transaction logging via SMS permissions and expense tracking. The Application operates on a <strong>local-first architecture</strong>, storing your financial databases directly on your personal device.</p>
+            <p>Expense Tracker Agent provides local financial management tools, automated SMS transaction logging, and AI-assisted financial query handling. The Application operates on a <strong>local-first architecture</strong>, storing your core financial database directly on your personal device.</p>
+            
+            <h3>AI Processing & Data Handling</h3>
+            <ul>
+                <li><strong>AI Chat Interface:</strong> Direct messages or prompts sent via the in-app AI chat feature are securely transmitted to the Google Gemini Large Language Model (LLM) API for processing and generating conversational responses.</li>
+                <li><strong>SMS Transaction Logging:</strong> When SMS sync permissions are enabled, the Application processes SMS notifications from user-whitelisted merchant senders. Relevant SMS text content is passed to the Google Gemini LLM API to automatically parse, extract, and log transaction details into your local database.</li>
+            </ul>
+
+            <div class="notice-box">
+                <strong>Important Notice on OTPs & Sensitive Messages:</strong><br>
+                While SMS extraction filters strictly for whitelisted merchant triggers, any incoming text containing sensitive information (such as One-Time Passwords/OTPs during password resets or sensitive account authorizations) received from a logged or whitelisted sender may be sent to the LLM for parsing. We strongly recommend temporarily disabling SMS Sync in the Application settings during sensitive procedures (e.g., performing password resets or receiving security OTPs).
+            </div>
         </section>
 
         <section>
@@ -119,12 +138,12 @@
 
         <section>
             <h2>4. User Responsibilities & API Keys</h2>
-            <p>You are responsible for maintaining the security of your device and any external service integrations. If you utilize Bring-Your-Own-Key (BYOK) AI integrations or third-party APIs, you are solely responsible for compliance with those third-party providers' terms and managing your API credentials.</p>
+            <p>You are responsible for maintaining the security of your device, managing SMS sync settings, and securing any external service integrations. If you utilize Bring-Your-Own-Key (BYOK) features or custom Google Gemini API keys, you are solely responsible for compliance with Google API terms, usage quotas, and managing your personal API credentials securely.</p>
         </section>
 
         <section>
             <h2>5. Disclaimer & Limitation of Liability</h2>
-            <p>The Application is provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis without warranties of any kind, either express or implied. The developer explicitly disclaims any liability for financial discrepancies, data loss, device incompatibility, or indirect damages arising from your use of the Application.</p>
+            <p>The Application is provided on an <strong>"AS IS"</strong> and <strong>"AS AVAILABLE"</strong> basis without warranties of any kind, either express or implied. The developer explicitly disclaims any liability for financial discrepancies, data loss, inadvertent parsing of sensitive SMS messages, device incompatibility, or indirect damages arising from your use of the Application or underlying AI models.</p>
         </section>
 
         <section>
